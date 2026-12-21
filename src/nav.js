@@ -5,6 +5,7 @@
 var NAV_MENU = [
   ['', [
     ['tab:start', 'Start', '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>'],
+    ['tab:notatki', 'Dziennik prac', '<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4M3 16h4M10 9h6M10 13h6"/>'],
     ['guide:diag', 'Co jest nie tak?', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>']
   ]],
   ['Pomiar i korekcja', [
@@ -42,7 +43,7 @@ function navTitle(st){
   if (!st) return '';
   if (st.t === 'guide') return GUIDES[st.g] ? GUIDES[st.g].title : 'Przewodnik';
   if (st.t === 'wiedza') return {kody:'Kody G i M', slownik:'Słowniczek', alarmy:'Alarmy'}[st.w] || 'Wiedza';
-  return {start:'Start', korekcja:'Korekcja', gcode:'Popraw program', nowy:'Nowy program', ai:'Zapytaj AI'}[st.t] || '';
+  return {start:'Start', notatki:'Dziennik prac', korekcja:'Korekcja', gcode:'Popraw program', nowy:'Nowy program', ai:'Zapytaj AI'}[st.t] || '';
 }
 function navKey(st){ return st.t + '|' + (st.g || '') + '|' + (st.w || ''); }
 function navState(t){

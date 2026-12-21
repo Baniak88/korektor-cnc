@@ -819,7 +819,7 @@ $('#a-kb').addEventListener('click', function(){
 });
 
 /* ===== Zakładki ===== */
-var TABS = ['start','korekcja','gcode','nowy','ai','wiedza','guide'];
+var TABS = ['start','notatki','korekcja','gcode','nowy','ai','wiedza','guide'];
 var SUBS = {kody:'kody', slownik:'slownik', alarmy:'alarmy'};
 function showWiedza(sub){
   setPressed('#wSeg', 'data-w', sub);
