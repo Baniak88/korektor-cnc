@@ -21,6 +21,30 @@
 
 <main class="wrap">
 
+<section id="tab-notatki" hidden aria-labelledby="work-title">
+  <div class="group" id="work-history">
+    <h2 id="work-title">Dziennik prac</h2>
+    <button type="button" class="btn primary xl" id="work-new">+ Dodaj wpis</button>
+    <input class="search" id="work-search" type="search" aria-label="Szukaj w dzienniku" placeholder="Detal, maszyna, data lub treść">
+    <p id="work-count" class="lead" role="status"></p>
+    <div id="work-list" class="group"></div>
+    <button type="button" class="btn" id="work-download" hidden>Pobierz cały dziennik (.txt)</button>
+    <p class="fine">Wpisy są tylko na tym urządzeniu. Przed wyczyszczeniem danych przeglądarki pobierz dziennik.</p>
+  </div>
+  <form id="work-form" hidden class="group" autocomplete="off">
+    <h2 id="work-heading">Nowy wpis</h2>
+    <label class="field"><span class="lab">Data pracy</span><span class="num"><input class="txt" type="date" id="work-date" required></span></label>
+    <label class="field"><span class="lab">Maszyna</span><select class="sel" id="work-machine"></select></label>
+    <label class="field"><span class="lab">Detal lub zlecenie (opcjonalnie)</span><span class="num"><input class="txt" id="work-part" placeholder="Np. 4052, OP20"></span></label>
+    <label class="field"><span class="lab">Co zrobiłeś?</span><textarea class="aiq" rows="5" required id="work-text" placeholder="Wymieniłem płytki T2. Sprawdziłem 12 sztuk na CMM. Została kontrola ostatniej sztuki."></textarea></label>
+    <button type="button" class="btn" id="work-correction" hidden>Wstaw ostatnią korektę</button>
+    <div class="row">
+      <button type="button" class="btn ghost" id="work-cancel">Anuluj</button>
+      <button class="btn primary" type="submit">Zapisz wpis</button>
+    </div>
+  </form>
+</section>
+
 <!-- START -->
 <section id="tab-start" aria-labelledby="h-start">
   <div id="st-pick" class="group" hidden>
@@ -37,6 +61,7 @@
     </div>
     <input type="search" class="search" id="st-q" placeholder="Szukaj: alarm, kod, G54, długość…" autocomplete="off" aria-label="Szukaj przewodnika, alarmu albo kodu">
     <ul class="list" id="st-res" hidden></ul>
+    <button class="btn" type="button" data-go="notatki"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4M3 16h4M10 9h6M10 13h6"/></svg>Dziennik prac</button>
     <div class="group" id="st-ralarm" hidden></div>
     <div class="group" id="st-tasks"></div>
     <div class="group" id="st-recent" hidden>
@@ -625,5 +650,6 @@
 /*{{AI}}*/
 /*{{GEN}}*/
 /*{{NAV}}*/
+/*{{NOTES}}*/
 </script>
 <!--PWA_TAIL-->
